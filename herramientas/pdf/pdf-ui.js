@@ -6,11 +6,15 @@
  let enginePromise, writerPromise,markResults=[],marksAnalyzed=false,preparedKey=null;
  const exportBox=$('result-summary'),download=$('download'),confirm=$('checked-preview');
  const quick=document.createElement('div');quick.id='print-settings-summary';quick.className='hint';quick.setAttribute('aria-live','polite');$('generate').before(quick);
- const ready=document.createElement('button');ready.type='button';ready.textContent='Ir a la descarga';ready.hidden=true;ready.className='secondary';ready.style.cssText='width:100%;margin-top:10px';$('generate').after(ready);ready.onclick=()=>go('result-summary');
- exportBox.style.cssText='scroll-margin-top:85px;border:1px solid #E2DACB;border-radius:12px;padding:12px;margin:12px 0';$('canvas-wrap').before(exportBox);
- confirm.parentElement.hidden=true;download.textContent='Confirmar revisión y descargar PDF';download.classList.remove('disabled');
- const exportHint=document.createElement('p');exportHint.className='hint';exportHint.textContent='Recorré las caras del PDF y comprobá el corte y los fondos. Al descargar confirmás la revisión.';download.before(exportHint);
- const topExport=document.createElement('button');topExport.type='button';topExport.className='secondary';topExport.hidden=true;topExport.textContent='Ir a revisión y descarga';topExport.style.cssText='width:100%;margin-bottom:12px';$('status').after(topExport);topExport.onclick=()=>go('result-summary');
+ const ready=document.createElement('button');ready.type='button';ready.textContent='Ir a revisar y descargar';ready.hidden=true;ready.className='secondary';ready.style.cssText='width:100%;margin-top:10px';$('generate').after(ready);ready.onclick=()=>go('preview-section');
+ const pager=document.querySelector('.pager'),canvasWrap=$('canvas-wrap'),preview=$('preview-section');
+ canvasWrap.after(pager);pager.after(exportBox);exportBox.prepend(download);
+ preview.querySelector('.preview-heading .eyebrow')?.remove();
+ $('page-label').setAttribute('aria-live','polite');$('page-label').setAttribute('aria-atomic','true');
+ for(const [id,points] of [['previous','15 18 9 12 15 6'],['next','9 18 15 12 9 6']]){$(id).innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="'+points+'"/></svg>';}
+ confirm.parentElement.hidden=true;download.textContent='Confirmar y descargar PDF';download.classList.remove('disabled');
+ const exportHint=document.createElement('p');exportHint.className='hint';exportHint.textContent='Comprobá las caras, el corte y el fondo antes de descargar.';exportBox.append(exportHint);
+ const topExport=document.createElement('button');topExport.type='button';topExport.className='secondary';topExport.hidden=true;topExport.textContent='Ir a revisión y descarga';topExport.style.cssText='width:100%;margin-bottom:12px';$('status').after(topExport);topExport.onclick=()=>go('preview-section');
  function settingsKey(){return JSON.stringify([...$('options').querySelectorAll('input,select')].map(el=>[el.id||el.dataset.page,el.type==='checkbox'?el.checked:el.value]));}
  function updateQuick(){if(!info)return;quick.textContent='Marcas de corte: '+($('marks').checked?'sí, nuevas marcas en el PDF':'no se agregan')+' · Demasía por lado: '+$('bleed').value+' mm'+(Number($('bleed').value)>0?' · '+($('fill').selectedOptions[0]?.textContent||''):'')+'.';if(bookletMode&&!$('marks').checked)quick.textContent+=' Las marcas originales fuera del corte no se conservan al imponer.';}
 
@@ -64,7 +68,7 @@
   if(outputURL){URL.revokeObjectURL(outputURL);outputURL=null;}
   if(view==='result'){view='original';page=1;render();}if(resultDoc){resultDoc.destroy();resultDoc=null;}
  }
- function go(id){const el=$(id);for(let parent=el?.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;el?.scrollIntoView?.({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}}
+ function go(id){const el=$(id);const step=id==='review-section'||id==='corrections-section'?'corrections-section':id==='result-summary'?'preview-section':id;const selected=document.querySelector('.steps [data-go="'+step+'"]');if(selected){document.querySelectorAll('.steps [aria-current]').forEach(b=>b.removeAttribute('aria-current'));selected.setAttribute('aria-current','step');}for(let parent=el?.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;el?.scrollIntoView?.({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});if(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}}
  if(bookletMode){
   document.body.dataset.pdfMode='booklet';document.title='Ordenar páginas para doblar · Judaica Design';
   document.querySelector('.intro h1').textContent='Ordenar páginas para doblar';
@@ -76,7 +80,7 @@
   $('other-tool').innerHTML='¿Solo necesitás revisar medidas o marcas? <a href="../pdf/">Abrir revisión de PDF →</a>';
   $('single-page-note').textContent='Para armar un cuadernillo necesitás al menos dos páginas. Este PDF tiene una sola. Usá Revisar mi PDF para preparar una hoja suelta.';
   $('fold-section').hidden=true;$('booklet').checked=true;
-  const steps=document.querySelector('.steps');steps.replaceChildren();for(const [id,text] of [['output-section','① Armar cuadernillo'],['corrections-section','Ajustes opcionales'],['preview-section','② Revisar y descargar']]){const b=document.createElement('button');b.type='button';b.dataset.go=id;b.textContent=text;steps.append(b);}
+  const steps=document.querySelector('.steps');steps.replaceChildren();for(const [id,text] of [['output-section','Armar'],['corrections-section','Ajustes'],['preview-section','Revisar']]){const b=document.createElement('button');b.type='button';b.dataset.go=id;b.textContent=text;b.setAttribute('aria-label',id==='output-section'?'Armar cuadernillo':id==='corrections-section'?'Ajustes opcionales':'Revisar y descargar');if(id==='output-section')b.setAttribute('aria-current','step');steps.append(b);}
  }
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  function updateFill(){
@@ -138,11 +142,26 @@
  }
  async function render(){
   const version=++renderVersion,doc=view==='result'?resultDoc:originalDoc;previewSpine();
-  if(renderTask){renderTask.cancel();try{await renderTask.promise;}catch{}renderTask=null;}
-  if(!doc)return;page=Math.max(1,Math.min(page,doc.numPages));$('page-label').textContent=page+' / '+doc.numPages;$('previous').disabled=page===1;$('next').disabled=page===doc.numPages;
-  $('preview-title').textContent=view==='result'?'PDF preparado':'Archivo original';$('view-original').setAttribute('aria-pressed',view==='original');$('view-result').setAttribute('aria-pressed',view==='result');$('preview-status').textContent='Cargando página…';
-  try{const p=await doc.getPage(page);if(version!==renderVersion)return;const base=p.getViewport({scale:1}),scale=Math.min(2,1200/Math.max(base.width,base.height)),viewport=p.getViewport({scale}),canvas=$('pdf-preview');canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);renderTask=p.render({canvasContext:canvas.getContext('2d'),viewport});await renderTask.promise;if(version===renderVersion){renderTask=null;$('preview-status').textContent=view==='result'?resultLayout?'La línea roja indica dónde doblar y abrochar al centro. Revisá el giro de frente y dorso; la guía no se imprime.':'Revisá corte, fondos y numeración. Podés recorrer todas las páginas antes de descargar.':'Vista del archivo original, antes de aplicar cambios.';}}
-  catch(e){if(version===renderVersion&&e.name!=='RenderingCancelledException')$('preview-status').textContent='No se pudo mostrar esta página. Probá cargar nuevamente el archivo.';}
+  if(!doc)return;
+  page=Math.max(1,Math.min(page,doc.numPages));const requestedPage=page;
+  const imposed=view==='result'&&!!resultLayout;
+  $('page-label').textContent=(imposed?'Cara ':'Página ')+requestedPage+' de '+doc.numPages;
+  $('previous').disabled=requestedPage===1;$('next').disabled=requestedPage===doc.numPages;
+  $('preview-title').textContent=view==='result'?'PDF preparado':'Archivo original';$('view-original').setAttribute('aria-pressed',view==='original');$('view-result').setAttribute('aria-pressed',view==='result');
+  $('preview-status').textContent='Cargando '+(imposed?'cara':'página')+'…';canvasWrap.setAttribute('aria-busy','true');
+  const pending=renderTask;
+  if(pending){pending.cancel();try{await pending.promise;}catch{}if(renderTask===pending)renderTask=null;}
+  if(version!==renderVersion)return;
+  let task=null;
+  try{
+   const p=await doc.getPage(requestedPage);if(version!==renderVersion)return;
+   const base=p.getViewport({scale:1}),scale=Math.min(2,1200/Math.max(base.width,base.height)),viewport=p.getViewport({scale}),canvas=$('pdf-preview');
+   canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+   task=p.render({canvasContext:canvas.getContext('2d'),viewport});renderTask=task;
+   await task.promise;
+   if(version===renderVersion){$('preview-status').textContent=view==='result'?resultLayout?'Guía de pliegue y abrochado (no se imprime).':'Revisá el corte, el fondo y la numeración.':'Vista del archivo original, sin cambios.';}
+  }catch(e){if(version===renderVersion&&e.name!=='RenderingCancelledException')$('preview-status').textContent='No se pudo mostrar esta página. Probá volver a abrir el PDF.';}
+  finally{if(task&&renderTask===task)renderTask=null;if(version===renderVersion)canvasWrap.setAttribute('aria-busy','false');}
  }
  $('pdf-file').addEventListener('change',async e=>{
   if(busy)return;const file=e.target.files[0];if(!file)return;lock(true);status('Leyendo el PDF…');
@@ -178,14 +197,16 @@
    if(options.fill==='page-colors'){options.fill='color';options.pageColors=Object.fromEntries([...$('page-colors').querySelectorAll('input')].map(el=>[el.dataset.page,el.value]));}if(foldSettings())options.folds=foldSettings();
    if($('numbering').checked)options.numbering={from:Number($('number-from').value),to:Number($('number-to').value),start:Number($('number-start').value),position:$('number-position').value,size:Number($('number-size').value),inset:Number($('number-inset').value)};
    const result=await core().prepare(source.bytes,options);resultLayout=result.layout;resultDoc=await previewDoc(result.bytes);outputURL=URL.createObjectURL(new Blob([result.bytes],{type:'application/pdf'}));preparedKey=settingsKey();ready.hidden=false;topExport.hidden=false;download.classList.remove('disabled');download.setAttribute('aria-disabled','false');$('download').href=outputURL;$('download').download=name.replace(/\.pdf$/i,'')+(options.booklet?'-folleto':'-preparado')+'.pdf';$('result-summary').hidden=false;$('view-result').disabled=false;$('view-result').textContent='Resultado listo';view='result';page=1;
-   $('result-info').textContent=options.booklet?result.pageCount+' caras de impresión · '+(result.pageCount/2)+' hojas · Apertura '+(options.direction==='rtl'?'hebrea':'española')+'. Medida de papel mínima con márgenes: '+mm(result.layout.width)+' × '+mm(result.layout.height)+' mm.':result.pageCount+' páginas preparadas.';
-   $('result-info').textContent+=' Marcas de corte: '+(options.marks?'agregadas al PDF':options.booklet?'no incluidas':'no se agregaron nuevas')+'. Demasía: '+options.bleedMM+' mm por lado.'+(options.bleedMM>0?(options.fill==='none'?' Se usa el fondo existente; comprobá su continuidad.':' Se completó el margen faltante con el fondo seleccionado; comprobá su continuidad.'):' Sin demasía solicitada.');
+   $('result-info').textContent=options.booklet?result.pageCount+' caras · '+(result.pageCount/2)+' hojas · Apertura '+(options.direction==='rtl'?'hebrea':'española')+'\nPapel mínimo: '+mm(result.layout.width)+' × '+mm(result.layout.height)+' mm':result.pageCount+' páginas preparadas';
+   $('result-info').textContent+='\nMarcas de corte: '+(options.marks?'sí':options.booklet?'no incluidas':'no se agregaron nuevas')+' · Demasía: '+options.bleedMM+' mm por lado';
+   exportHint.textContent='Comprobá las caras y el corte antes de descargar.'+(options.bleedMM>0?(options.fill==='none'?' Se usa el fondo existente; revisá su continuidad.':' Se completó el margen faltante con el fondo seleccionado; revisá su continuidad.'):'');
    $('plan').replaceChildren();if(result.plan){for(const side of result.plan){const line=document.createElement('p');line.textContent='Hoja '+side.sheet+' · '+side.side+' · '+(result.layout.sheetRotation?'Arriba: ':'Izquierda: ')+(side.pages[0]??'blanca')+(result.layout.sheetRotation?' / Abajo: ':' / Derecha: ')+(side.pages[1]??'blanca');$('plan').append(line);}$('plan-details').hidden=false;}
-   await render();if(outputURL){go('preview-section');status('Resultado preparado. Revisá la vista previa y elegí «Confirmar revisión y descargar PDF».');}
+   await render();if(outputURL){go('preview-section');status('Resultado preparado. Revisá la vista previa y elegí «Confirmar y descargar PDF».');}
   }catch(err){invalidate();status(err.message||'No se pudo preparar este PDF.',true);go('status');}finally{lock(false);}
  });
  $('download').addEventListener('click',e=>{if(!outputURL||preparedKey!==settingsKey()){e.preventDefault();invalidate();status('Volvé a preparar el PDF antes de descargar.',true);return;}confirm.checked=true;status('PDF preparado. Si el navegador abre una vista del archivo, usá Compartir o Guardar en Archivos.');});
  $('view-original').onclick=()=>{view='original';page=1;render();};$('view-result').onclick=()=>{if(resultDoc){view='result';page=1;render();}};
- $('previous').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};
+ function navigate(delta){const doc=view==='result'?resultDoc:originalDoc;if(!doc)return;const target=Math.max(1,Math.min(page+delta,doc.numPages));if(target===page)return;page=target;render();}
+ $('previous').onclick=()=>navigate(-1);$('next').onclick=()=>navigate(1);
  window.addEventListener('pagehide',event=>{if(!event.persisted&&outputURL)URL.revokeObjectURL(outputURL);});
 })();
