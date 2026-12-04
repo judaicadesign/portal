@@ -7,10 +7,10 @@
  const exportBox=$('result-summary'),download=$('download'),confirm=$('checked-preview');
  const quick=document.createElement('div');quick.id='print-settings-summary';quick.className='hint';quick.setAttribute('aria-live','polite');$('generate').before(quick);
  const ready=document.createElement('button');ready.type='button';ready.textContent='Ir a la descarga';ready.hidden=true;ready.className='secondary';ready.style.cssText='width:100%;margin-top:10px';$('generate').after(ready);ready.onclick=()=>go('result-summary');
- exportBox.id='result-summary';exportBox.style.scrollMarginTop='85px';exportBox.style.cssText+=';scroll-margin-top:85px;border-top:1px solid #E2DACB;padding-top:12px;margin-top:12px';$('canvas-wrap').after($('preview-status'),exportBox);
+ exportBox.style.cssText='scroll-margin-top:85px;border:1px solid #E2DACB;border-radius:12px;padding:12px;margin:12px 0';$('canvas-wrap').before(exportBox);
  confirm.parentElement.hidden=true;download.textContent='Confirmar revisión y descargar PDF';download.classList.remove('disabled');
  const exportHint=document.createElement('p');exportHint.className='hint';exportHint.textContent='Recorré las caras del PDF y comprobá el corte y los fondos. Al descargar confirmás la revisión.';download.before(exportHint);
- const topExport=document.createElement('button');topExport.type='button';topExport.className='secondary';topExport.hidden=true;topExport.textContent='Descargar PDF';topExport.style.cssText='width:100%;margin-bottom:12px';$('status').after(topExport);topExport.onclick=()=>go('result-summary');
+ const topExport=document.createElement('button');topExport.type='button';topExport.className='secondary';topExport.hidden=true;topExport.textContent='Ir a revisión y descarga';topExport.style.cssText='width:100%;margin-bottom:12px';$('status').after(topExport);topExport.onclick=()=>go('result-summary');
  function settingsKey(){return JSON.stringify([...$('options').querySelectorAll('input,select')].map(el=>[el.id||el.dataset.page,el.type==='checkbox'?el.checked:el.value]));}
  function updateQuick(){if(!info)return;quick.textContent='Marcas de corte: '+($('marks').checked?'sí, nuevas marcas en el PDF':'no se agregan')+' · Demasía por lado: '+$('bleed').value+' mm'+(Number($('bleed').value)>0?' · '+($('fill').selectedOptions[0]?.textContent||''):'')+'.';if(bookletMode&&!$('marks').checked)quick.textContent+=' Las marcas originales fuera del corte no se conservan al imponer.';}
 
