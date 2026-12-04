@@ -25,3 +25,54 @@ header a:focus-visible{outline-color:#FFFDF8}
 @media(forced-colors:active){button,.button,.tool-tile,input,select{border:1px solid ButtonText}a:focus-visible,button:focus-visible{outline-color:Highlight}}
 
 .binding-guide{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#FFFDF8}.binding-guide h3{margin-top:0}.booklet-sheet{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:320px;max-height:280px;margin:18px auto;background:white;border:1px solid #615D55}.booklet-sheet.turned{grid-template-columns:1fr;grid-template-rows:1fr 1fr;max-width:220px}.mini-page{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:14px;text-align:center;padding:8px}.page-up{font-size:28px;color:#615D55}.booklet-spine{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed #9A7F61}.booklet-spine i{position:absolute;left:-7px;top:25%;width:12px;height:5px;border:2px solid #9A7F61;border-bottom:0}.booklet-spine i+i{top:75%}.turned .booklet-spine{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:2px dashed #9A7F61}.turned .booklet-spine i{left:25%;top:-5px}.turned .booklet-spine i+i{left:75%;top:-5px}#canvas-wrap{position:relative}#canvas-wrap.show-spine:after{content:"";pointer-events:none;position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #9A7F61}#canvas-wrap.show-spine.spine-horizontal:after{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:2px dashed #9A7F61}
+
+
+/* PDF review: keep the proof and its controls together, with print facts secondary. */
+:root{--focus:var(--ink)}
+button,.button,input[type=checkbox],summary{touch-action:manipulation}
+.steps{gap:8px;padding:8px 0}
+.steps button{min-width:0;min-height:44px;background:var(--paper);color:var(--ink);border-color:var(--line);font-size:14px;padding:8px 10px}
+.steps button[aria-current=step]{background:var(--ink);color:white;border-color:var(--ink)}
+.steps button:active,.pager button:active{background:var(--line);color:var(--ink)}
+#preview-section{scroll-margin-top:72px;padding:20px;border-radius:16px;box-shadow:none}
+.preview-heading{align-items:center;flex-wrap:wrap;gap:8px 16px;margin-bottom:14px}
+.preview-heading h2{font-size:clamp(24px,3vw,30px);margin:0}
+.switch{gap:8px}
+.switch button{min-height:44px;padding:8px 12px;font-size:14px}
+.switch button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+#canvas-wrap{width:fit-content;max-width:100%;margin:0 auto;padding:0;min-height:0;overflow:visible;background:transparent;border-radius:0}
+#pdf-preview{width:auto;height:auto;max-width:100%;max-height:620px;max-height:min(60dvh,620px);box-shadow:0 2px 8px #19323420}
+#canvas-wrap[aria-busy=true]{cursor:progress}
+#canvas-wrap.show-spine:after{border-color:var(--gold);border-width:1px}
+.pager{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;max-width:340px;margin:8px auto 0}
+.pager button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#page-label{text-align:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:#193234}
+#result-summary{scroll-margin-top:72px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#download{display:flex;justify-content:center;align-items:center;margin:0;min-height:48px;font-size:15px}
+#result-info{margin:12px 0 4px;font-size:14px;line-height:1.5;white-space:pre-line;font-variant-numeric:tabular-nums;color:#193234}
+#result-summary .hint,#preview-status{margin:6px 0;font-size:13px;line-height:1.5}
+#plan-details{margin:8px 0 0}
+#plan-details summary{padding:10px 0}
+@media(max-width:850px){
+ .steps{gap:8px;padding:6px 0;margin-bottom:12px}
+ .steps button{font-size:13px;padding:6px 8px}
+ #preview-section{padding:14px;scroll-margin-top:64px}
+ .preview-heading{gap:8px;margin-bottom:12px}
+ .preview-heading h2{font-size:26px}
+ .switch button{padding:8px 10px}
+ #pdf-preview{max-height:540px;max-height:min(51dvh,540px)}
+ #result-summary{scroll-margin-top:64px}
+ input:not([type=checkbox]):not([type=file]),select{font-size:16px}
+}
+@media(max-width:420px){
+ body[data-pdf-mode] main{padding-inline:12px}
+ #preview-section{padding:12px}
+ .preview-heading{display:grid;grid-template-columns:1fr}
+ .switch{display:grid;grid-template-columns:1fr 1fr}
+ .switch button{min-width:0}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #pdf-preview{max-height:45dvh}
+ .steps{position:static}
+ #preview-section,#result-summary{scroll-margin-top:12px}
+}
