@@ -24,5 +24,5 @@ const wait=async f=>{for(let i=0;i<200;i++){if(f())return;await new Promise(r=>s
  assert.equal($('editor').hidden,false);assert.equal($('download').getAttribute('href'),'blob:test');
  assert.deepEqual(revoked,[]);
  $('page-rotation').value='90';$('page-rotation').dispatchEvent(new w.Event('change',{bubbles:true}));assert.equal($('result-summary').hidden,true);assert.equal($('download').hasAttribute('href'),false);assert.equal($('checked-preview').checked,false);
- await wait(()=>$('preview-status').textContent==='Vista del archivo original, antes de aplicar cambios.');w.close();console.log('PASS booklet UI: rotated input, visible spine/staples, page and paper orientation, RTL/LTR changes, real PDF output and stale download invalidation.');
+ await wait(()=>$('preview-status').textContent==='Vista del archivo original, sin cambios.');w.close();console.log('PASS booklet UI: rotated input, visible spine/staples, page and paper orientation, RTL/LTR changes, real PDF output and stale download invalidation.');
 })().catch(e=>{console.error(e);process.exit(1)});

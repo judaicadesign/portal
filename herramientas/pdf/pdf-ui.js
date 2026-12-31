@@ -73,11 +73,10 @@
   document.body.dataset.pdfMode='booklet';document.title='Ordenar páginas para doblar · Judaica Design';
   document.querySelector('.intro h1').textContent='Ordenar páginas para doblar';
   document.querySelector('.intro>p:last-child').textContent='Convertí las páginas de tu librito o revista en hojas listas para imprimir doble faz, doblar al medio y abrochar. Elegí apertura hebrea o española.';
-  document.querySelector('.intro .eyebrow').textContent='LIBRITOS Y REVISTAS · ARMADO PARA IMPRIMIR';
   document.querySelector('.upload strong').textContent='Elegí el PDF con las páginas en orden de lectura';
   const extra=document.createElement('details'),summary=document.createElement('summary');extra.id='extra-options';extra.className='extra-options';summary.textContent='Ajustes opcionales: marcas, demasía y numeración';extra.append(summary,$('review-section'),$('corrections-section'));$('options').prepend($('output-section'));$('options').append(extra);const actions=document.createElement('div');actions.className='card';actions.append(quick,$('generate'),ready);$('options').append(actions);
-  $('output-section').querySelector('h2').textContent='Armá tu cuadernillo';$('output-section').querySelector('.eyebrow').textContent='01 · ORDEN DE IMPRESIÓN';
-  $('other-tool').innerHTML='¿Solo necesitás revisar medidas o marcas? <a href="../pdf/">Abrir revisión de PDF →</a>';
+  $('output-section').querySelector('h2').textContent='Armá tu cuadernillo';
+  $('other-tool').innerHTML='¿Solo necesitás revisar medidas o marcas? <a href="../pdf/">Abrir revisión de PDF</a>';
   $('single-page-note').textContent='Para armar un cuadernillo necesitás al menos dos páginas. Este PDF tiene una sola. Usá Revisar mi PDF para preparar una hoja suelta.';
   $('fold-section').hidden=true;$('booklet').checked=true;
   const steps=document.querySelector('.steps');steps.replaceChildren();for(const [id,text] of [['output-section','Armar'],['corrections-section','Ajustes'],['preview-section','Revisar']]){const b=document.createElement('button');b.type='button';b.dataset.go=id;b.textContent=text;b.setAttribute('aria-label',id==='output-section'?'Armar cuadernillo':id==='corrections-section'?'Ajustes opcionales':'Revisar y descargar');if(id==='output-section')b.setAttribute('aria-current','step');steps.append(b);}

@@ -7,13 +7,13 @@
   <title>Calculadora de folletos · Judaica Design®</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../pdf/pdf.css?v=20261109-ui"><link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css?v=20261008-bold">
+  <link rel="stylesheet" href="../pdf/pdf.css?v=20261231-sistema"><link rel="stylesheet" href="https://use.typekit.net/ydp7axr.css?v=20261008-bold">
   <style>
     :root{
-      --teal:#007681;
+      --teal:#18666B;
       --teal-dark:#18666B;
       --teal-soft:#E2DACB;
-      --gold:#9A7F61;
+      --gold:#8F7759;
       --gold-soft:#E2DACB;
       --ink:#193234;
       --muted:#615D55;
@@ -350,7 +350,7 @@
     button:disabled{opacity:.4;cursor:default}.fold-description{font-size:13px;line-height:1.6;color:var(--muted);margin:-8px 0 22px;min-height:40px}
     .layout-tip{border-radius:10px;background:var(--teal-soft);color:var(--teal-dark);font-size:13px;line-height:1.6;padding:14px 16px}
     .face-title{font:400 23px/1.2 var(--serif);color:var(--teal);margin:22px 0 10px}
-    .panel.front{background:var(--teal-soft);border-color:#B8A681}.panel.back{background:var(--gold-soft);border-color:#B8A681}.panel.back::before{background:var(--gold)}
+    .panel.front{background:var(--teal-soft);border-color:#A89675}.panel.back{background:var(--gold-soft);border-color:#A89675}.panel.back::before{background:var(--gold)}
     .panel-id{font-size:10px;color:var(--muted);margin-bottom:9px;letter-spacing:.03em}.panel-name{font-weight:600;min-height:32px;color:var(--ink)}.panel-value{margin:9px 0;font-size:27px;white-space:nowrap}.panel-rule{font-size:10px}
     .guides{font-size:12px;color:var(--teal);font-weight:600;line-height:1.5;margin:10px 0 20px}.reverse-note{color:var(--muted);font-size:12px;line-height:1.5;border-top:1px solid var(--line);padding-top:16px}
     details{margin-top:20px}summary{cursor:pointer;color:var(--teal);font-size:13px;font-weight:600;margin-bottom:14px}details .input-wrap{max-width:200px}
@@ -388,13 +388,12 @@
     .header .subtitle{font-size:18px;line-height:1.6;max-width:900px}
     @media(max-width:600px){.wrap{padding:28px 16px 48px}}
   </style>
-</head>
+<link rel="stylesheet" href="../herramientas.css?v=20261231-sistema"></head>
 
 <body><a class="skip-link" href="#main-content">Ir al contenido</a>
 <header><a href="../"><img src="../assets/jd-logo-white.svg" alt="Judaica Design"><span>Herramientas para imprimir</span></a><span class="header-note">Gratis · Sin cuenta</span></header>
   <main class="wrap" id="main-content" tabindex="-1">
     <div class="header">
-      <div class="eyebrow">Calculadora de plegado</div>
       <h1>Calculadora de folletos</h1>
       <p class="subtitle">
         Elegí cómo se lee y se dobla. Calculá las medidas y ubicá tapa, contratapa e interiores en las dos caras del archivo.
@@ -402,19 +401,19 @@
     </div>
 
     <section class="card">
-      <h2 class="section-label">1 · ¿Cómo se lee?</h2>
+      <h2 class="section-label">1. ¿Cómo se lee?</h2>
       <div class="mode-switch reading-switch" role="group" aria-label="Sentido de lectura">
         <button id="hebrewBtn" class="active" type="button" aria-pressed="true">Hebreo <small>De derecha a izquierda</small></button>
         <button id="spanishBtn" type="button" aria-pressed="false">Español <small>De izquierda a derecha</small></button>
       </div>
-      <h2 class="section-label">2 · Tipo de folleto</h2>
+      <h2 class="section-label">2. Tipo de folleto</h2>
       <div class="mode-switch panel-count-switch" role="group" aria-label="Tipo de folleto y cantidad de paneles">
         <button id="quadBtn" class="active" type="button" aria-pressed="true">Cuadríptico · 4 paneles<small>Original</small></button>
         <button id="triBtn" type="button" aria-pressed="false">Tríptico · 3 paneles<small>Eliminar 1 panel</small></button>
         <button id="diBtn" type="button" aria-pressed="false">Díptico · 2 paneles<small>Eliminar 2 paneles</small></button>
       </div>
       <p id="panel-count-help" class="helper">Al quitar paneles se conserva el ancho individual de cada panel (X); cambia el ancho total abierto. Ejemplo en acordeón: 540 mm → 405 mm → 270 mm. En envolvente se mantienen las reducciones que correspondan a las solapas.</p>
-      <h2 class="section-label">3 · ¿Cómo se dobla?</h2>
+      <h2 class="section-label">3. ¿Cómo se dobla?</h2>
       <div id="foldSwitch" class="mode-switch fold-switch" role="group" aria-label="Tipo de plegado">
         <button id="rollBtn" class="active" type="button" aria-pressed="true"><svg viewBox="0 0 90 40" aria-hidden="true"><path d="M8 33H80V8H22v16h45v-7H36"/></svg><span>Envolvente</span><small>Solapas hacia adentro</small></button>
         <button id="accordionBtn" type="button" aria-pressed="false"><svg id="accordion-icon" viewBox="0 0 90 40" aria-hidden="true"><path class="fold-z" d="m6 31 24-22 27 22 27-22"/><path class="fold-center" d="M8 6H82V34H8ZM45 6V34"/></svg><span id="accordion-name">Acordeón · zigzag</span><small id="accordion-description">Pliegues alternados</small></button>
@@ -423,7 +422,7 @@
       <p id="gate-help" class="helper" hidden>Ventana con cierre central: disponible solo en cuadrípticos.</p>
       <p id="fold-description" class="fold-description"></p>
       <p id="selection-status" class="helper" role="status" aria-live="polite"></p>
-      <h2 class="section-label">4 · ¿Qué medida conocés?</h2>
+      <h2 class="section-label">4. ¿Qué medida conocés?</h2>
 
       <div class="mode-switch" role="group" aria-label="Seleccionar tipo de medida">
         <button id="closedBtn" class="active" type="button" aria-pressed="true">
@@ -460,7 +459,7 @@
       <h4 class="face-title" id="front-title">Cara A · exterior</h4>
       <div id="diagram" class="diagram" dir="ltr" aria-label="Paneles de cara A"></div>
       <p id="guides-front" class="guides"></p>
-      <div class="reverse-note">↔ Al dar vuelta la hoja, el orden físico se invierte. Los números identifican el mismo panel en ambas caras.</div>
+      <div class="reverse-note">Al dar vuelta la hoja, el orden físico se invierte. Los números identifican el mismo panel en ambas caras.</div>
       <h4 class="face-title" id="back-title">Cara B · interior</h4>
       <div id="diagram-back" class="diagram" dir="ltr" aria-label="Paneles de cara B"></div>
       <p id="guides-back" class="guides"></p>
