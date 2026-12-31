@@ -1,5 +1,5 @@
 /* Portal de clientes · DESIGN.md. Una hoja marfil abierta: filetes en lugar de tarjetas y un solo botón lleno por contexto. */
-:root{--teal:#18666B;--deep:#105159;--gold:#8F7759;--paper:#FFFDF8;--line:#E2DACB;--ink:#193234;--muted:#615D55;--soft:color-mix(in srgb,#E2DACB 42%,#FFFDF8);--ok:#17683F;--ok-bg:#DCEFE3;--warn:#5C4300;--warn-bg:#F6E7C1;--error:#8A3F22;--error-bg:#F5DDD6;--r:10px;--r-lg:14px;--sans:"aktiv-grotesk-hebrew",Arial,sans-serif;--display:"Libre Caslon Condensed",Georgia,serif}
+:root{--teal:#18666B;--deep:#105159;--gold:#8F7759;--paper:#FFFDF8;--line:#E2DACB;--ink:#193234;--muted:#615D55;--soft:#E2DACB;--ok:#17683F;--ok-bg:#DCEFE3;--warn:#5C4300;--warn-bg:#F6E7C1;--error:#8A3F22;--error-bg:#F5DDD6;--r:10px;--r-lg:14px;--sans:"aktiv-grotesk-hebrew",Arial,sans-serif;--display:"Libre Caslon Condensed",Georgia,serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
 ::selection{background:var(--line)}

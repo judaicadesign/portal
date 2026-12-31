@@ -1,5 +1,5 @@
 /* Herramientas públicas de impresión · misma identidad que el portal (DESIGN.md). Se carga última en las cinco páginas. */
-:root{--teal:#18666B;--teal-dark:#105159;--gold:#8F7759;--line:#E2DACB;--muted:#615D55;--paper:#FFFDF8;--focus:#18666B;--soft:color-mix(in srgb,#E2DACB 42%,#FFFDF8);--teal-soft:var(--soft);--gold-soft:var(--soft);--warn:#5C4300;--warn-bg:#F6E7C1;--error:#8A3F22;--error-bg:#F5DDD6;--sans:"aktiv-grotesk-hebrew",Arial,sans-serif;--serif:"Libre Caslon Condensed",Georgia,serif}
+:root{--teal:#18666B;--teal-dark:#105159;--gold:#8F7759;--line:#E2DACB;--muted:#615D55;--paper:#FFFDF8;--focus:#18666B;--soft:#E2DACB;--teal-soft:var(--soft);--gold-soft:var(--soft);--warn:#5C4300;--warn-bg:#F6E7C1;--error:#8A3F22;--error-bg:#F5DDD6;--sans:"aktiv-grotesk-hebrew",Arial,sans-serif;--serif:"Libre Caslon Condensed",Georgia,serif}
 body{display:flex;flex-direction:column;min-height:100dvh;padding:0;background:var(--paper);color:#193234;font:16px/1.55 var(--sans)}
 body>header{width:100%;min-height:72px;margin:0;padding:10px max(24px,calc((100vw - 1120px)/2));background:var(--teal-dark);flex-wrap:nowrap}
 body>header a{gap:20px}body>header img{width:92px;height:52px;object-fit:contain;object-position:left}
